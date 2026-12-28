@@ -6,7 +6,7 @@ Version: *1.1.2*
 |===
 | File | Description
 
-| link:../../downloads/eviManager-1.1.2.exe[Windows x64 – Portable]
+| link:https://github.com/hseag/evimanager/raw/ffac59e996df546b1663f113dc0fe5b898849c99/downloads/eviManager-1.1.2.exe[Windows x64 – Portable]
 | Windows x64 portable EXE. *Includes the .NET 8 Desktop Runtime* — no separate .NET installation is required.
   Run directly, no installation required; it extracts its bundled runtime and configuration on first use.
 

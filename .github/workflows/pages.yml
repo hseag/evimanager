@@ -14,30 +14,42 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-env:
-  PIP_DISABLE_PIP_VERSION_CHECK: "1"
-  PIP_NO_CACHE_DIR: "1"
-
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - name: Check out main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          path: sources/main
+
+      - name: Check out pre-release
+        uses: actions/checkout@v5
+        with:
+          ref: pre-release
+          path: sources/pre-release
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
       - name: Prepare Pages content
-        env:
-          BRANCH_NAME: ${{ github.ref_name }}      
         run: |
-          BRANCH_SLUG="$(printf '%s' "$BRANCH_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9.]+/-/g; s/^[.-]+//; s/[.-]+$//' | cut -c1-63)"
-          test -n "$BRANCH_SLUG"
-          PAGES_DIR="public/${BRANCH_SLUG}"
-
-          python -m pip install mkdocs-material
-          rm -rf "$PAGES_DIR"
-          mkdir -p "$PAGES_DIR"
-          mkdocs build --site-dir "$PAGES_DIR"
-          cp -r downloads "$PAGES_DIR/"
+          for branch in main pre-release; do
+            source_dir="$GITHUB_WORKSPACE/sources/$branch"
+            pages_dir="$GITHUB_WORKSPACE/public/$branch"
+            if [ -f "$source_dir/antora-playbook.yml" ]; then
+              (cd "$source_dir" && npm ci && npx antora antora-playbook.yml --to-dir "$pages_dir")
+            else
+              python -m pip install mkdocs-material
+              python -m mkdocs build --config-file "$source_dir/mkdocs.yml" --site-dir "$pages_dir"
+              if [ -d "$source_dir/downloads" ]; then
+                cp -r "$source_dir/downloads" "$pages_dir/"
+              fi
+            fi
+          done
 
           cat > public/index.html <<'EOF'
           <!doctype html>
@@ -73,25 +85,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Verify deployed Python API page is reachable
+      - name: Verify both deployed documentation pages are reachable
         env:
           PAGE_URL: ${{ needs.deploy.outputs.page_url }}
-          BRANCH_NAME: ${{ github.ref_name }}
         run: |
-          BRANCH_SLUG="$(printf '%s' "$BRANCH_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9.]+/-/g; s/^[.-]+//; s/[.-]+$//' | cut -c1-63)"
-          
-          test -n "$BRANCH_SLUG"
-          url="${PAGE_URL%/}/${BRANCH_SLUG}/index.html"
-          printf 'Documentation will be available at: %s\n' "${PAGE_URL%/}/${BRANCH_SLUG}/"
-          echo "Checking $url"
-          for i in $(seq 1 12); do
-            if curl --fail --silent --show-error --location "$url" -o page.html; then
-              exit 0
+          for branch in main pre-release; do
+            url="${PAGE_URL%/}/$branch/index.html"
+            echo "Checking $url"
+            reachable=false
+            for i in $(seq 1 12); do
+              if curl --fail --silent --show-error --location "$url" -o /dev/null; then
+                reachable=true
+                break
+              fi
+              sleep 5
+            done
+            if [ "$reachable" != true ]; then
+              echo "Deployed page did not become reachable in time: $url"
+              exit 1
             fi
-            sleep 5
           done
-          echo "Deployed page did not become reachable in time"
-          exit 1
 
   check-links:
     name: Check markdown links

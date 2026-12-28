@@ -28,7 +28,7 @@ not disconnect the USB cable while a firmware update is in progress.
 ## Getting started
 
 Download the current Windows x64 portable executable from
-[`downloads/`](downloads/). The download includes the required .NET runtime
+[GitHub Releases](https://github.com/hseag/evimanager/releases). The download includes the required .NET runtime
 and can be run directly; no separate installation is necessary. Connect the
 instrument with a USB-C cable and start eviManager. The application selects the
 appropriate interface after it detects the instrument.
