@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "antora antora-playbook.yml && node scripts/copy-downloads.mjs",
+    "check": "antora antora-playbook.yml"
+  },
+  "devDependencies": {
+    "@antora/lunr-extension": "1.0.0-alpha.13",
+    "antora": "3.2.2"
+  }
+}

@@ -1,0 +1,29 @@
+site:
+  title: eviManager Documentation
+  start_page: evi-manager::index.adoc
+
+content:
+  sources:
+  - url: .
+    branches: HEAD
+    start_path: doc
+
+antora:
+  extensions:
+  - require: '@antora/lunr-extension'
+
+asciidoc:
+  attributes:
+    experimental: ''
+    page-pagination: ''
+    source-highlighter: highlight.js
+
+ui:
+  bundle:
+    url: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+  supplemental_files: ./ui
+
+output:
+  clean: true
+  dir: ./public

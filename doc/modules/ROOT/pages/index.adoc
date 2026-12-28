@@ -1,0 +1,31 @@
+= eviManager at a Glance
+
+eviManager is a Windows application for HSE AG's eviDense UV and eviFluor Duo instruments.
+It detects a connected *eviDense UV* Photometer or *eviFluor Duo* Fluorometer over USB, shows device information, updates firmware, runs self-tests, and exports technical reports as PDF files.
+
+[WARNING]
+====
+.Pre-release software
+The software is currently pre-release.
+Behavior, interfaces, documentation, and supported workflows
+may change before the final release.
+====
+
+== What is eviManager for?
+
+eviManager provides the following functions for supported instruments:
+
+* detect the connected instrument and read its serial number and firmware version,
+* update the instrument firmware from a `.srec` file,
+* run an instrument self-test and export its result as a PDF report,
+* set the instrument's status LED during service checks.
+
+== Where do I go next?
+
+[cols="1,2",options="header"]
+|===
+| If you want to... | Start here
+
+| Download the portable EXE | xref:downloads.adoc[Downloads]
+| Learn how to use eviManager | xref:guide.adoc[User Guide]
+|===

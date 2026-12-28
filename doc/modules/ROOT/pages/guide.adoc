@@ -1,0 +1,243 @@
+= eviManager User Guide
+:doctype: book
+:description: How to use eviManager with the eviDense UV and eviFluor Duo instruments.
+:product-name: eviManager
+:hse-document-title: User Guide
+:document-id: DHF-SDP-21200609-05823-002
+:template-id: -
+:icons: font
+:figure-caption!:
+:sample-volume: 11
+:!chapter-signifier:
+:imagesdir: ../assets/images
+
+ifndef::backend-pdf[]
+xref:attachment$guide.pdf[Download as PDF]
+endif::[]
+
+ifdef::backend-pdf[]
+:toc: left
+:toclevels: 2
+:sectnums:
+endif::[]
+
+== Overview
+
+eviManager is the Windows program for the HSE AG instruments *eviDense UV* (photometer) and *eviFluor Duo* (fluorometer).
+With it you can
+
+* see which instrument is connected, with its serial number and firmware,
+* update the firmware and run the self-test,
+* look at measurement files and print them as a PDF report,
+* demonstrate the eviDense UV to a customer using the guided manual measurement.
+
+== Getting started
+
+You need a Windows PC, the instrument and a USB-C cable.
+
+. Start `eviManager.exe`.
+  The portable version needs no installation; the first start takes a few seconds longer.
+. Connect the instrument with the USB-C cable.
+  eviManager recognises it and shows its functions as a list of tabs on the left.
+
+Without an instrument, only *Result viewer* can be used.
+The other tabs come up as soon as an instrument is connected.
+
+*Help › About* shows the version of eviManager.
+Give it when you report a problem.
+
+== Instrument functions
+
+=== Information
+
+Shows the instrument type, the connected model, its serial number and its firmware version.
+
+=== Firmware update
+
+. *Download the firmware file.* Go to the https://hseag.github.io/evidense/main/software-firmware-versions/[eviDense UV or eviFluor Duo GitHub documentation] and navigate to *Software* > *Firmware* > *Updates and Versions*. Under *Current Repository Snapshot*, click the firmware file (`.srec`) to download it to your PC. Make sure to select the firmware file appropriate for your instrument.
+. *Check the instrument connection.* Make sure the instrument is connected to the PC and detected by eviManager. For the eviDense UV, ensure that the external power supply is connected.
+. *Verify the connection.* In the *Information* tab, check that the correct instrument is detected and note the currently installed firmware version.
+. *Select the firmware file.* Open the *Firmware update* tab, click *Browse*, and select the downloaded `.srec` file.
+. *Start the update.* Click *Start update*. The firmware update starts automatically, and the progress is displayed on the button.
+. *Wait for completion.* Once the update is finished, an on-screen message confirms that the firmware update was successful.
+. *Verify the firmware version.* Return to the *Information* tab and check that the displayed firmware version matches the version you installed.
+
+IMPORTANT: Do not disconnect the instrument or interrupt its power supply during the firmware update.
+
+=== Instrument self-test
+
+. Click *Start test*.
+. Read *Status*, *Date/Time* and *Test result* when the test has finished.
+. Click *Export ...* to save the result as a PDF report.
+
+=== Basic functionalities
+
+Switches the status LED of the instrument to *Red*, *Green* or *Blue* (eviFluor Duo also *White*), to check that it works.
+
+=== Result viewer
+
+Shows the measurement files of eviDense and eviFluor: from the manual measurement or from other programs.
+
+The viewer opens the last used folder, or `Documents\eviManager\Measurements` if no folder has been selected.
+If the folder is empty and no folders are known, it offers to search for files once.
+*Find files…* searches the folder eviManager was started from and up to three levels below it, as well as the user folder, Documents, Desktop and Downloads.
+Some locations, including other drives and network drives, are not searched; the search dialog shows the locations and exclusions.
+
+[cols="1,3"]
+|===
+| Control | Use
+
+| 📁 folder list | Choose a known folder, or use *Choose another folder…* to open a different one.
+| *Find files…* | Search for folders containing measurement files.
+| *Open file…* | Open a single file from anywhere.
+| *Search files* | Filter the files in the selected folder.
+| *All / eviDense UV / eviFluor Duo* | Show all files or only those of one instrument.
+| *Hide stopped runs* | Leave out runs that were cancelled before they ended.
+| *PDF report* | Save the open file as a PDF report.
+| ⟳ | Read the folder again.
+|===
+
+Click a file in the list on the left.
+The right side shows an overview, charts and every measurement of the file.
+*File information* shows the details of the file; *Show in Explorer* opens its folder.
+
+=== Manual measurement
+
+NOTE: Manual measurement is available only for the eviDense UV.
+
+The tab *Manual measurement* guides you through a DNA measurement step by step.
+It is meant for showing the instrument; the results are saved like any other measurement.
+
+The *Automatic* workflow requires instrument firmware *0.10.0 or newer* and device support for automatic measurement.
+If it is unavailable, use *Normal* or update the firmware (see <<_firmware_update>>).
+
+==== Before you start
+
+You need the buffer of your sample (for the blank), the sample, cuvettes, and the pipette.
+
+[horizontal]
+Pipette:: Eppendorf, 100 µl (recommended)
+Tip:: VWR Universal Pipet Tips (recommended) +
+NA Cat. No. 76322-136, EU Article No. 732-3633
+Volume:: *{sample-volume} µl* with this tip
+
+Other pipettes and tips also work.
+The volume then depends on the tip: find it with the leak test and enter it under ⚙ *Settings › Sample volume*.
+
+*Leak test:* put a tip on the pipette, aspirate the sample, push the tip firmly into a cuvette, then dispense and aspirate several times.
+No drop may form at the bottom of the cuvette, and no air bubble may appear at the top edge of the window.
+
+[cols="3*a",frame=none,grid=none]
+|===
+| .Right: window filled, no drop, no bubble
+image::right.png[Cuvette window filled with sample,width=55%]
+| .Wrong: too much volume, a drop forms
+image::too-much.png[Drop at the bottom of the cuvette,width=55%]
+| .Wrong: air bubble at the top of the window
+image::bubble.png[Air bubble at the top of the cuvette window,width=55%]
+|===
+
+The (i) button shows this sheet at any time during the measurement.
+
+==== Measuring
+
+The manual measurement guides you through each step, with the step numbers shown at the top:
+
+. *Aspirate* the volume shown. Press to the first stop, dip in, release slowly.
+. *Pick up cuvette:* push the tip firmly into a cuvette and hold it above the guide.
+  Keep the guide empty while the instrument levels.
+. *Insert:* let the pipette drop down the guide until the cuvette rests at the bottom.
+. *Air reading:* the instrument measures the empty cuvette.
+. *Dispense:* press the plunger to the first stop. Do not blow out.
+  In *Automatic*, do this within the countdown; in *Normal*, click *Continue* after dispensing.
+  Keep the cuvette still while the instrument measures.
+. When prompted, remove the cuvette. The result then appears.
+
+Insert the cuvette the same way every time: how it sits in the guide changes the result.
+
+Before measuring samples, measure a *blank* containing buffer without DNA or reuse a stored blank for the same buffer.
+Depending on *Blank handling*, the stored blank is offered for reuse or used automatically.
+Every sample is corrected by the blank, so measure it carefully.
+Confirm a newly measured blank with *Use blank*.
+If it looks wrong, check the cuvette and measure it again; *Use it anyway* is also available.
+
+TIP: A good blank is the key to correct results with low concentrations.
+If results look too high or too low, measure the blank again with *Repeat Blank*.
+
+==== The result
+
+The large number shows the selected result: *dsDNA*, *ssDNA*, *RNA*, *Total NA*, *Protein* or *Absorbance*.
+The purity ratios 260/280 and 260/230 are also shown; open *Absorbance values* to see the values at 230, 260, 280 and 340 nm.
+A blank shows its absorbance values without a concentration or purity ratios.
+
+If the warning _Cuvette not straight perpendicular in the guide_ appears, measure the sample again with a new cuvette.
+
+[cols="1,3"]
+|===
+| Button | Use
+
+| *Measure another sample* [Space] | Next sample, with the same blank.
+| *Repeat this sample (30 s)* | Only in test mode: reads the same cuvette again and again for 30 seconds and shows how much the value moves (CV).
+| *Repeat Blank* | Measure a new blank. The old one stays in use until you accept the new one.
+| *Speed Mode* | For a series: after each result, go straight to inserting the next cuvette.
+| *Cancel* | Cancel this measurement and start over.
+| *View result file* | Open the current result file in *Result viewer*, or the measurement folder if no file exists yet.
+|===
+
+*This session* on the right lists all measurements taken since the session started, newest first.
+
+==== Buttons and settings
+
+At the top right: (i) the pipetting sheet, ⚙ settings, ⛶ full screen (back with Esc).
+
+[cols="1,3"]
+|===
+| Setting | Meaning
+
+| Sample volume | The volume used for the measurement. It must match the pipette and tip.
+| Recommended pipette | Named on the first screen; leave it empty to name none.
+| Protein | The protein for the *Protein* result.
+| Measurement workflow | *Automatic* (default, when supported) or *Normal*.
+| Seconds to dispense | In *Automatic*, the time between inserting the cuvette and the reading, 3 to 30 s.
+| Test mode | Repeated readings of one sample to check how steady a value is.
+| Blank handling | Ask whether to reuse the stored blank, or always reuse it.
+| Clean 260/280 from, Clean 260/230 from | From which ratio the purity counts as clean.
+|===
+
+==== Where the results are saved
+
+Measurement results are saved in `Documents\eviManager\Measurements` for the current Windows user:
+
+* a `.json` file with the measurements, which *Result viewer* opens,
+* a `.csv` file with the results, for Excel.
+
+A newly measured blank starts a new result file.
+Repeated readings in test mode are saved in an additional `.csv` file.
+
+== When something does not work
+
+[cols="2,3"]
+|===
+| Problem | What to do
+
+| The instrument does not appear.
+| Check the USB-C cable, unplug it and plug it in again.
+Close other programs that use the instrument.
+
+| The *Manual measurement* tab cannot be clicked.
+| Connect an eviDense UV. Manual measurement is only available for this instrument.
+
+| The *Automatic* measurement workflow is unavailable.
+| Use *Normal*. Automatic measurement requires firmware 0.10.0 or newer and device support; see <<_firmware_update>>.
+
+| Results scatter or are too high.
+| Do the leak test, check the volume, measure a new blank, insert the cuvette straight.
+
+| _Let's try that again_ during a measurement.
+| Check that the guide is empty and the USB cable is in, then *Back to start*.
+
+| *Result viewer* shows no files.
+| Use *Open file…* or choose the folder with the files.
+|===
+
+For help, contact HSE AG and give the eviManager version (*Help › About*) and the serial number of the instrument.

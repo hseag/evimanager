@@ -1,0 +1,20 @@
+= Downloads
+
+Version: *1.1.2*
+
+[cols="1,3",options="header"]
+|===
+| File | Description
+
+| link:../../downloads/eviManager-1.1.2.exe[Windows x64 – Portable]
+| Windows x64 portable EXE. *Includes the .NET 8 Desktop Runtime* — no separate .NET installation is required.
+  Run directly, no installation required; it extracts its bundled runtime and configuration on first use.
+
+| link:https://github.com/hseag/evimanager/releases/download/installer-build-219078/eviManager-1.1.2-setup.exe[Windows x64 – Installer]
+| Installs eviManager on the PC. Includes the .NET 8 Desktop Runtime; administrator rights are required for installation.
+|===
+
+
+The portable EXE includes everything needed to run eviManager without an installer.
+
+Continue with the xref:guide.adoc[User Guide] after installing or downloading eviManager.
