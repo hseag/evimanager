@@ -1,16 +1,16 @@
 = Downloads
 
-Version: *1.1.2*
+Version: *1.1.2-ci.1*
 
 [cols="1,3",options="header"]
 |===
 | File | Description
 
-| link:https://github.com/hseag/evimanager/raw/ffac59e996df546b1663f113dc0fe5b898849c99/downloads/eviManager-1.1.2.exe[Windows x64 – Portable]
+| link:https://github.com/hseag/evimanager/releases/download/installer-build-219094/eviManager-1.1.2-ci.1.exe[Windows x64 – Portable]
 | Windows x64 portable EXE. *Includes the .NET 8 Desktop Runtime* — no separate .NET installation is required.
   Run directly, no installation required; it extracts its bundled runtime and configuration on first use.
 
-| link:https://github.com/hseag/evimanager/releases/download/installer-build-219078/eviManager-1.1.2-setup.exe[Windows x64 – Installer]
+| link:https://github.com/hseag/evimanager/releases/download/installer-build-219094/eviManager-1.1.2-ci.1-setup.exe[Windows x64 – Installer]
 | Installs eviManager on the PC. Includes the .NET 8 Desktop Runtime; administrator rights are required for installation.
 |===
 
